@@ -1,0 +1,30 @@
+---
+title: Подключение оператора
+description: Выбор профиля и адаптера через Service Container Laravel.
+docType: engineering
+audience: [developer, reviewer]
+status: actual
+canonicalSources: [service/config/carrier.php, service/app/Providers/CarrierServiceProvider.php, docs/backend/API_CONTRACT.md, docs/INFRASTRUCTURE.md]
+---
+
+## Назначение
+
+Подключение состоит из адреса и реквизитов, формата протокола и интерфейса, понятного модулю. Сегодня `Billing\Contracts\CarrierConnection` предоставляет диагностический метод `probe(): bool`. Проверка выполняется по запросу. Для подписки, Direct Debit и MT используются отдельные контракты потребителей. Адаптеры передают JSON через HTTP.
+
+## Правила
+
+| Параметр | Как выбрать |
+| --- | --- |
+| `CARRIER_DRIVER=mock` | Локальный профиль по умолчанию направляет HTTP в отдельный Laravel-mock через `http://gateway:8081`. Демо-реквизиты создаются при инициализации томов. |
+| `CARRIER_DRIVER=operator` | В окружение `service` передайте HTTPS-адрес `CARRIER_OPERATOR_BASE_URL`, `CARRIER_OPERATOR_APPLICATION_ID` и `CARRIER_OPERATOR_PASSWORD`. Проверка конфигурации предшествует HTTP-запросу. |
+| `CARRIER_ADAPTER=assignment` | Это реализация известного протокола. Для другого формата реализуйте тот же потребительский интерфейс в каталоге провайдера и зарегистрируйте новый псевдоним в разрешённом списке. |
+
+`CarrierServiceProvider::register()` связывает контракт и реализацию. Через свой конструктор потребитель получает интерфейс. Настройки читаются через Laravel Config. После изменения внешнего окружения пересоздайте процесс приложения. Если используете кеш конфигурации, заново выполните `config:cache` с новыми значениями. Ключи шифрования и сохранённые данные живут на прежних томах.
+
+## Проверка
+
+`make dev-test-filter app=service filter=CarrierConnectionTest` проверяет привязку, подмену потребителя и поведение выбранного адаптера на перехваченном HTTP. Для проверки локальной связности `make quality` поднимает изолированный стек и обращается к mock. Реальные пароли и тела операторских запросов должны оставаться за пределами доказательств.
+
+## Источники истины
+
+Разрешённые профили и адаптеры описывает `service/config/carrier.php`, регистрацию — `service/app/Providers/CarrierServiceProvider.php`. Порядок переключения находится в `docs/INFRASTRUCTURE.md`, внешний JSON-контракт — в `docs/backend/API_CONTRACT.md`.

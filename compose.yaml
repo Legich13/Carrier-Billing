@@ -1,0 +1,147 @@
+name: daily-pass
+
+x-php: &php
+  image: ${COMPOSE_PROJECT_NAME:-daily-pass}-php:local
+  pull_policy: never
+
+x-seed-environment: &seed-environment
+  APP_ENV:
+  CARRIER_DRIVER: ${CARRIER_DRIVER:-mock}
+  SEED_DEMO_DATA:
+
+x-fpm: &fpm
+  <<: *php
+  environment: *seed-environment
+  depends_on:
+    init:
+      condition: service_completed_successfully
+  healthcheck:
+    test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 9000) ? 0 : 1);"]
+    interval: 3s
+    timeout: 2s
+    retries: 15
+
+services:
+  service:
+    <<: *fpm
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: infra/php/Dockerfile
+    environment: &service-environment
+      <<: *seed-environment
+      CARRIER_ADAPTER:
+      CARRIER_OPERATOR_BASE_URL:
+      CARRIER_OPERATOR_APPLICATION_ID:
+      CARRIER_OPERATOR_PASSWORD:
+    working_dir: /apps/service
+    volumes: &service-volumes
+      - service_config:/run/daily-pass/service:ro
+
+  worker: &service-background
+    <<: *php
+    user: www-data
+    init: true
+    restart: unless-stopped
+    environment: *service-environment
+    volumes: *service-volumes
+    working_dir: /apps/service
+    depends_on:
+      gateway:
+        condition: service_healthy
+    command: ["php", "artisan", "queue:work", "redis", "--sleep=1", "--tries=1", "--timeout=30"]
+
+  scheduler:
+    <<: *service-background
+    command: ["php", "artisan", "schedule:work"]
+
+  platform-mock:
+    <<: *fpm
+    working_dir: /apps/platform-mock
+    volumes:
+      - mock_config:/run/daily-pass/platform-mock:ro
+
+  gateway:
+    build:
+      context: .
+      dockerfile: infra/nginx/Dockerfile
+    depends_on:
+      service:
+        condition: service_healthy
+      platform-mock:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SERVICE_PORT:-8080}:8080"
+      - "127.0.0.1:${MOCK_PORT:-8081}:8081"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:8080/up && wget -qO /dev/null http://127.0.0.1:8081/up"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  docs-check:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: infra/nginx/Dockerfile
+      target: docs-check
+    command: ["pnpm", "quality"]
+
+  secrets:
+    <<: *php
+    command: ["php", "/opt/daily-pass/init-secrets.php"]
+    volumes:
+      - service_config:/run/daily-pass/service
+      - mock_config:/run/daily-pass/platform-mock
+      - postgres_config:/run/daily-pass/postgres
+
+  postgres:
+    image: postgres:18-alpine
+    # Keep the error category and redact subscriber values on conflicts.
+    command: ["postgres", "-c", "log_error_verbosity=terse", "-c", "log_min_error_statement=fatal", "-c", "log_parameter_max_length_on_error=0"]
+    depends_on:
+      secrets:
+
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/daily-pass/postgres/password
+    volumes:
+      - postgres_config:/run/daily-pass/postgres:ro
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+
+  init:
+    <<: *php
+    environment: *seed-environment
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: ["sh", "/opt/daily-pass/provision.sh"]
+    volumes:
+      - service_config:/run/daily-pass/service:ro
+      - mock_config:/run/daily-pass/platform-mock:ro
+      - postgres_config:/run/daily-pass/postgres:ro
+
+volumes:
+  postgres_data:
+  redis_data:
+  service_config:
+  mock_config:
+  postgres_config:

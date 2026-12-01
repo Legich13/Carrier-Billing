@@ -1,0 +1,30 @@
+{
+  "name": "daily-pass-docs",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.2",
+  "scripts": {
+    "build": "fumadocs-mdx && next build --webpack",
+    "typecheck": "fumadocs-mdx && next typegen && tsc --noEmit",
+    "docs:check": "node scripts/check-docs.mjs",
+    "quality": "pnpm docs:check && pnpm typecheck && pnpm build"
+  },
+  "dependencies": {
+    "fumadocs-core": "16.8.10",
+    "fumadocs-mdx": "15.0.3",
+    "fumadocs-ui": "16.8.10",
+    "next": "16.2.11",
+    "react": "19.2.5",
+    "react-dom": "19.2.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.2.4",
+    "@types/mdx": "2.0.13",
+    "@types/node": "24.12.2",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "tailwindcss": "4.2.4",
+    "typescript": "6.0.3",
+    "yaml": "2.9.0"
+  }
+}

@@ -1,0 +1,9 @@
+[mcp_servers.laravel-boost-service]
+command = "make"
+args = ["--no-print-directory", "boost-mcp", "app=service"]
+startup_timeout_sec = 120
+
+[mcp_servers.laravel-boost-platform-mock]
+command = "make"
+args = ["--no-print-directory", "boost-mcp", "app=platform-mock"]
+startup_timeout_sec = 120

@@ -1,0 +1,14 @@
+.DS_Store
+.idea/
+.env
+.env.*
+!.env.example
+/vendor/
+**/vendor/
+**/node_modules/
+**/.next/
+**/.source/
+**/out/
+**/.phpunit.cache/
+**/.pest/
+**/*.tsbuildinfo

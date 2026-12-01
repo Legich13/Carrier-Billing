@@ -1,0 +1,32 @@
+---
+title: Запуск Daily Pass
+description: Как открыть документацию и проверить окружение с двумя Laravel-приложениями.
+docType: engineering
+audience: [developer, reviewer]
+status: actual
+canonicalSources: [README.md, docs/COMMANDS.md, docs/INFRASTRUCTURE.md]
+---
+
+## Назначение
+
+Compose запускает локальную среду для платной суточной подписки. Приложение `service` владеет подписками и историей списаний. `platform-mock` представляет оператора связи. Сценарии описывают [регистрацию](/docs/scenarios/opt-in/), [повторное уведомление](/docs/scenarios/notification/), [списание](/docs/scenarios/daily-charge/), [отключение](/docs/scenarios/opt-out/) и [проверку состояния](/docs/scenarios/status/).
+
+## Правила
+
+Одна команда в корне репозитория запускает окружение.
+
+```bash
+docker compose up
+```
+
+Оставьте процесс запущенным. Образы содержат зависимости PHP и готовые HTML-страницы. Документацию обслуживает общий шлюз по пути `/docs/`.
+
+Устройство кода и [переключение оператора](/docs/architecture/carrier/) описаны в разделе архитектуры. Раздел разработки объясняет [подготовку данных](/docs/development/seeding/) и [цикл TDD](/docs/development/tdd/).
+
+## Проверка
+
+В другом терминале выполните `docker compose ps`. Сверьте адреса проверки готовности обоих приложений с корневым `README.md`. Откройте [архитектуру](/docs/architecture/) и обновите страницу браузера. Прямая ссылка должна открыть ту же страницу.
+
+## Источники истины
+
+Команда запуска и адреса приведены в `README.md`. Устройство контейнеров описано в `docs/INFRASTRUCTURE.md`, команды разработки — в `docs/COMMANDS.md`.

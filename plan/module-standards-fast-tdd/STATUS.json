@@ -1,0 +1,745 @@
+{
+  "protocolVersion": "plan_mode",
+  "planId": "module-standards-fast-tdd",
+  "planRevision": 1,
+  "planSha256": "8867c1b9d11a98ac7d20567bc791c74c155f6dca42bc0c1a057b123928b70656",
+  "orchestratorId": "codex-orchestrator",
+  "overallState": "complete",
+  "currentStage": "007",
+  "supersededBy": null,
+  "updatedAt": "2026-11-30T22:05:29Z",
+  "stages": [
+    {
+      "id": "000",
+      "state": "complete"
+    },
+    {
+      "id": "001",
+      "state": "complete"
+    },
+    {
+      "id": "002",
+      "state": "complete"
+    },
+    {
+      "id": "003",
+      "state": "complete"
+    },
+    {
+      "id": "004",
+      "state": "complete"
+    },
+    {
+      "id": "005",
+      "state": "complete"
+    },
+    {
+      "id": "006",
+      "state": "complete"
+    },
+    {
+      "id": "007",
+      "state": "complete"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "state": "complete",
+      "executorId": "author_docs",
+      "usedSkills": [
+        "ponytail:ponytail"
+      ],
+      "unavailableSkills": [],
+      "skippedSkills": [],
+      "evidenceIds": [
+        "EVID-TASK-001-ANALYSIS",
+        "EVID-TASK-001-HANDOFF"
+      ],
+      "handoffEvidenceId": "EVID-TASK-001-HANDOFF"
+    },
+    {
+      "id": "TASK-002",
+      "state": "complete",
+      "executorId": "integrate_di",
+      "usedSkills": [
+        "ponytail:ponytail"
+      ],
+      "unavailableSkills": [],
+      "skippedSkills": [],
+      "evidenceIds": [
+        "EVID-TASK-002-ANALYSIS",
+        "EVID-TASK-002-HANDOFF"
+      ],
+      "handoffEvidenceId": "EVID-TASK-002-HANDOFF"
+    },
+    {
+      "id": "TASK-003",
+      "state": "complete",
+      "executorId": "arch_checks",
+      "usedSkills": [
+        "ponytail:ponytail"
+      ],
+      "unavailableSkills": [],
+      "skippedSkills": [],
+      "evidenceIds": [
+        "EVID-TASK-003-ANALYSIS",
+        "EVID-TASK-003-HANDOFF"
+      ],
+      "handoffEvidenceId": "EVID-TASK-003-HANDOFF"
+    },
+    {
+      "id": "TASK-004",
+      "state": "complete",
+      "executorId": "integrate_di",
+      "usedSkills": [
+        "ponytail:ponytail",
+        "laravel:tdd-with-pest"
+      ],
+      "unavailableSkills": [],
+      "skippedSkills": [],
+      "evidenceIds": [
+        "EVID-TASK-004-GREEN",
+        "EVID-TASK-004-HANDOFF",
+        "EVID-TASK-004-QA",
+        "EVID-TASK-004-RED"
+      ],
+      "handoffEvidenceId": "EVID-TASK-004-HANDOFF"
+    },
+    {
+      "id": "TASK-005",
+      "state": "complete",
+      "executorId": "arch_checks",
+      "usedSkills": [
+        "ponytail:ponytail",
+        "laravel:tdd-with-pest"
+      ],
+      "unavailableSkills": [],
+      "skippedSkills": [],
+      "evidenceIds": [
+        "EVID-TASK-005-GREEN",
+        "EVID-TASK-005-HANDOFF",
+        "EVID-TASK-005-QA",
+        "EVID-TASK-005-RED"
+      ],
+      "handoffEvidenceId": "EVID-TASK-005-HANDOFF"
+    },
+    {
+      "id": "TASK-006",
+      "state": "complete",
+      "executorId": "author_docs",
+      "usedSkills": [
+        "ponytail:ponytail"
+      ],
+      "unavailableSkills": [],
+      "skippedSkills": [],
+      "evidenceIds": [
+        "EVID-TASK-006-GREEN",
+        "EVID-TASK-006-HANDOFF",
+        "EVID-TASK-006-QA",
+        "EVID-TASK-006-RED"
+      ],
+      "handoffEvidenceId": "EVID-TASK-006-HANDOFF"
+    },
+    {
+      "id": "TASK-007",
+      "state": "complete",
+      "executorId": "codex-orchestrator",
+      "usedSkills": [
+        "ponytail:ponytail"
+      ],
+      "unavailableSkills": [],
+      "skippedSkills": [],
+      "evidenceIds": [
+        "EVID-TASK-007-GREEN",
+        "EVID-TASK-007-HANDOFF",
+        "EVID-TASK-007-QA",
+        "EVID-TASK-007-RED"
+      ],
+      "handoffEvidenceId": "EVID-TASK-007-HANDOFF"
+    }
+  ],
+  "activeWriters": [],
+  "evidence": [
+    {
+      "id": "EVID-TASK-001-ANALYSIS",
+      "stage": "000",
+      "taskId": "TASK-001",
+      "checkId": "CHECK-001",
+      "kind": "analysis",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-001-ANALYSIS.md",
+      "sha256": "2fc32bb10b108ff6bd32189e1221900673a4bf9aae86318ddde098ea46adcea0",
+      "command": "Сопоставить тестовое, локальный профиль и дерево документации.",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:36:06Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-002-ANALYSIS",
+      "stage": "000",
+      "taskId": "TASK-002",
+      "checkId": "CHECK-002",
+      "kind": "analysis",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-002-ANALYSIS.md",
+      "sha256": "c1daf9fcfcc0b60da06a47f38bc95b92d804be56b916e8c446fac9d44f1ac4f8",
+      "command": "Сверить DI, конфигурацию Laravel и начальные данные.",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:36:06Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-003-ANALYSIS",
+      "stage": "000",
+      "taskId": "TASK-003",
+      "checkId": "CHECK-003",
+      "kind": "analysis",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-003-ANALYSIS.md",
+      "sha256": "214b43c7d0efecab1b2e9aacbcbf8773e71d99f7b65fd622792369bb048a753f",
+      "command": "Исследовать запреты и примеры автоматических проверок.",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:36:06Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-BASELINE",
+      "stage": "001",
+      "taskId": null,
+      "checkId": null,
+      "kind": "baseline",
+      "path": "plan/module-standards-fast-tdd/evidence/baseline.sha256",
+      "sha256": "c866f65ba6eab9530c576cd92f1de3db39144d37659ccb3d7212fb49c385831c",
+      "command": "Инспекция точных путей PLAN и фиксация исходного состояния.",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:36:06Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-007-RED",
+      "stage": "002",
+      "taskId": "TASK-007",
+      "checkId": "CHECK-007",
+      "kind": "red",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-007-RED.md",
+      "sha256": "d3f710c6d85b47310c6a1818c1b63fc789fde65c8227420645fe9b0af3cf2792",
+      "command": "php scripts/check-module-layout.php",
+      "exitCode": 1,
+      "observedAt": "2026-11-30T21:36:46Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-007-GREEN",
+      "stage": "003",
+      "taskId": "TASK-007",
+      "checkId": "CHECK-007",
+      "kind": "green",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-007-GREEN.md",
+      "sha256": "4e4e8a1e0a76d29b545b1d46736689bbfc6ea273e81d96b1a3f00d9733da6d06",
+      "command": "php scripts/check-module-layout.php",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:37:22Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-004-RED",
+      "stage": "002",
+      "taskId": "TASK-004",
+      "checkId": "CHECK-004",
+      "kind": "red",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-004-RED.md",
+      "sha256": "68d1adaa0b7de3bd39070a8f8249140fae402c24f98a60e198a4781359487054",
+      "command": "make dev-test-filter app=service filter='CarrierConnectionTest|DatabaseSeederTest'",
+      "exitCode": 2,
+      "observedAt": "2026-11-30T21:37:56Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-005-RED",
+      "stage": "002",
+      "taskId": "TASK-005",
+      "checkId": "CHECK-005",
+      "kind": "red",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-005-RED.md",
+      "sha256": "d86d4126819eaeeeb2a2d6c7b4f4dd136547a914606d002c3d292571fd8044ee",
+      "command": "make dev-arch-check",
+      "exitCode": 2,
+      "observedAt": "2026-11-30T21:37:56Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-006-RED",
+      "stage": "002",
+      "taskId": "TASK-006",
+      "checkId": "CHECK-006",
+      "kind": "red",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-006-RED.md",
+      "sha256": "6e7ce18f890182a29a98c8b2653a074a669c6a280d71c42d5b3121ce552c419d",
+      "command": "docker compose run --build --rm --no-deps docs-check pnpm docs:check",
+      "exitCode": 1,
+      "observedAt": "2026-11-30T21:38:29Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-004-GREEN",
+      "stage": "003",
+      "taskId": "TASK-004",
+      "checkId": "CHECK-004",
+      "kind": "green",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-004-GREEN.md",
+      "sha256": "1cf46ff1d87c46ed0a9f8c4a33f3e111cd2f5dcaca5169da9f8ba19ecc4c7ee0",
+      "command": "make dev-test-filter app=service filter='CarrierConnectionTest|DatabaseSeederTest'",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:41:24Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-006-GREEN",
+      "stage": "003",
+      "taskId": "TASK-006",
+      "checkId": "CHECK-006",
+      "kind": "green",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-006-GREEN.md",
+      "sha256": "1fbb183dc8bc46e5a00228addb97a9edb339ed172d4a4673a176cdbba3bf6b29",
+      "command": "docker compose run --build --rm --no-deps docs-check pnpm docs:check",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:43:12Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-005-GREEN",
+      "stage": "003",
+      "taskId": "TASK-005",
+      "checkId": "CHECK-005",
+      "kind": "green",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-005-GREEN.md",
+      "sha256": "4712aaf139c7e214af5a586c82cd4bcd0d5c6051b7e3f9b19e2eb3d7607fea72",
+      "command": "make dev-arch-check",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:45:13Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-004-QA",
+      "stage": "004",
+      "taskId": "TASK-004",
+      "checkId": "CHECK-004",
+      "kind": "qa",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-004-QA.md",
+      "sha256": "d548ec94064802a062a348173f2c529959fff2c3c80864a032ce2e1349052252",
+      "command": "make dev-test-filter app=service filter='CarrierConnectionTest|DatabaseSeederTest'",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:45:13Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-006-QA",
+      "stage": "004",
+      "taskId": "TASK-006",
+      "checkId": "CHECK-006",
+      "kind": "qa",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-006-QA.md",
+      "sha256": "3878e34d84e8b13c74c015d87d44562ac4c872f6b410cf6e886c3eb8003cad01",
+      "command": "docker compose run --build --rm --no-deps docs-check pnpm docs:check",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:45:20Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-007-QA",
+      "stage": "004",
+      "taskId": "TASK-007",
+      "checkId": "CHECK-007",
+      "kind": "qa",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-007-QA.md",
+      "sha256": "d9ef8d70621b51dbd4b938478041ab14285e440aa5429a683f9859a846ce24f1",
+      "command": "php scripts/check-module-layout.php",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:46:59Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-005-QA",
+      "stage": "004",
+      "taskId": "TASK-005",
+      "checkId": "CHECK-005",
+      "kind": "qa",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-005-QA.md",
+      "sha256": "b29e4fb19181fe6f573f4abfa0481c5b73317712d008e84cdbc12cdd8338ea89",
+      "command": "make dev-arch-check",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:47:07Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-GATE-QUALITY-ATTEMPT-001",
+      "stage": "005",
+      "taskId": null,
+      "checkId": null,
+      "kind": "gate",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-GATE-QUALITY-ATTEMPT-001.md",
+      "sha256": "b35bbee531f1fb5c0d9f653bd55a5fb07da9fece3c53d3783b16687a2f5a9f7c",
+      "command": "make quality",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:49:08Z",
+      "gateId": "GATE-QUALITY",
+      "verifiedManifestSha256": "63974cde88ea2bf0453f4d1c7be287653f1ab404fe006431f3a43260b7fa7ef6"
+    },
+    {
+      "id": "EVID-GATE-PRECOMMIT-ATTEMPT-001",
+      "stage": "005",
+      "taskId": null,
+      "checkId": null,
+      "kind": "gate",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-GATE-PRECOMMIT-ATTEMPT-001.md",
+      "sha256": "4aa3e0814f4a454b7340242915f46039441835312c03212611f99a3f68c50189",
+      "command": "make pre-commit",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:50:51Z",
+      "gateId": "GATE-PRECOMMIT",
+      "verifiedManifestSha256": "63974cde88ea2bf0453f4d1c7be287653f1ab404fe006431f3a43260b7fa7ef6"
+    },
+    {
+      "id": "EVID-SNAPSHOT-001",
+      "stage": "006",
+      "taskId": null,
+      "checkId": null,
+      "kind": "snapshot",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-SNAPSHOT-001.md",
+      "sha256": "48879e32903ca824f304b9925b3998d56f56589bf8cbffad2f76becc8119a7f7",
+      "command": "Сверка манифеста и вычисление SHA-256 снимка.",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:50:51Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-GATE-REVIEW-LEDGER-R1",
+      "stage": "005",
+      "taskId": null,
+      "checkId": null,
+      "kind": "gate",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-GATE-REVIEW-LEDGER-R1.md",
+      "sha256": "75e780216068ec702c6e04ba6b3a11a882968bd95e1892b7b3f92bb0f980b6ec",
+      "command": "Проверить хеши исторических отчётов ревью.",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:55:45Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-GATE-RECHECK-ARCH-RED",
+      "stage": "005",
+      "taskId": null,
+      "checkId": null,
+      "kind": "gate",
+      "command": "make dev-arch-check",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-GATE-RECHECK-ARCH-RED.md",
+      "sha256": "c4d8f7f28d1d85998f2041be37af321790a3a62cdf67980ddb1d676b40c20479",
+      "exitCode": 2,
+      "observedAt": "2026-11-30T21:57:58Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-GATE-RECHECK-DI-RED",
+      "stage": "005",
+      "taskId": null,
+      "checkId": null,
+      "kind": "gate",
+      "command": "make dev-test-filter app=service filter=CarrierConnectionTest",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-GATE-RECHECK-DI-RED.md",
+      "sha256": "31e1a793874eebfba62743308faf877792eed8cb8c6f61fd5db72c88a83ae6b3",
+      "exitCode": 2,
+      "observedAt": "2026-11-30T21:57:58Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-GATE-RECHECK-DI-GREEN",
+      "stage": "005",
+      "taskId": null,
+      "checkId": null,
+      "kind": "gate",
+      "command": "make dev-test-filter app=service filter=CarrierConnectionTest",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-GATE-RECHECK-DI-GREEN.md",
+      "sha256": "1c9c156aea16f20272f2cf537933a99a1ae7bd126f4cd9da83500785d6688aa8",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:58:51Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-GATE-RECHECK-ARCH-GREEN",
+      "stage": "005",
+      "taskId": null,
+      "checkId": null,
+      "kind": "gate",
+      "command": "make dev-arch-check",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-GATE-RECHECK-ARCH-GREEN.md",
+      "sha256": "5503a68222eeea96cebd437e452efa422ef5e7c0056d782190d1934abbb1627f",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T21:58:51Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-GATE-RECHECK-SEED-RED",
+      "stage": "005",
+      "taskId": null,
+      "checkId": null,
+      "kind": "gate",
+      "command": "sh scripts/check-foundation",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-GATE-RECHECK-SEED-RED.md",
+      "sha256": "6a7690f8fbad978b84e3fbd19e100b21f91c90d318e40d43a8c5655483dc438c",
+      "exitCode": 1,
+      "observedAt": "2026-11-30T21:59:10Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-GATE-RECHECK-SEED-GREEN",
+      "stage": "005",
+      "taskId": null,
+      "checkId": null,
+      "kind": "gate",
+      "command": "sh scripts/check-foundation",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-GATE-RECHECK-SEED-GREEN.md",
+      "sha256": "75595729a849ac9901583ea611297563599265308d3951534d28ed0495d1c190",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T22:00:28Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-GATE-QUALITY-ATTEMPT-002",
+      "stage": "005",
+      "taskId": null,
+      "checkId": null,
+      "kind": "gate",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-GATE-QUALITY-ATTEMPT-002.md",
+      "sha256": "a7a24c9400416dba2581d6d0338dfecb56b060a0fd8748d0245c5c46f0d3c50d",
+      "command": "make quality",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T22:02:18Z",
+      "gateId": "GATE-QUALITY",
+      "verifiedManifestSha256": "86cb1ca471e0230ff89508c6947326adc4ceec9f6f921e19e428115e428544ba"
+    },
+    {
+      "id": "EVID-GATE-PRECOMMIT-ATTEMPT-002",
+      "stage": "005",
+      "taskId": null,
+      "checkId": null,
+      "kind": "gate",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-GATE-PRECOMMIT-ATTEMPT-002.md",
+      "sha256": "3bcaa81108f4c476a722cb94f21cb0fbe05b9a9d5a2e106366fbe835cd84f36c",
+      "command": "make pre-commit",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T22:04:13Z",
+      "gateId": "GATE-PRECOMMIT",
+      "verifiedManifestSha256": "86cb1ca471e0230ff89508c6947326adc4ceec9f6f921e19e428115e428544ba"
+    },
+    {
+      "id": "EVID-SNAPSHOT-002",
+      "stage": "006",
+      "taskId": null,
+      "checkId": null,
+      "kind": "snapshot",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-SNAPSHOT-002.md",
+      "sha256": "9080c367ad81fe73e4e6e8f005f43a4343f3c2b9aba64790fe048eb8c87b301b",
+      "command": "Сверка манифеста и вычисление SHA-256 снимка.",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T22:04:13Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-001-HANDOFF",
+      "stage": "007",
+      "taskId": "TASK-001",
+      "checkId": "CHECK-001",
+      "kind": "handoff",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-001-HANDOFF.md",
+      "sha256": "bcedc6913e819abd6e2f5eafcd14704be1737abb78bcf565754c9b4ca9903470",
+      "command": "Сопоставить тестовое, локальный профиль и дерево документации.",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T22:05:29Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-002-HANDOFF",
+      "stage": "007",
+      "taskId": "TASK-002",
+      "checkId": "CHECK-002",
+      "kind": "handoff",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-002-HANDOFF.md",
+      "sha256": "8efc2995593639dcf1a3b0bcf55a8b004fc7ec8cf34fc21cd3aade9912408208",
+      "command": "Сверить DI, конфигурацию Laravel и начальные данные.",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T22:05:29Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-003-HANDOFF",
+      "stage": "007",
+      "taskId": "TASK-003",
+      "checkId": "CHECK-003",
+      "kind": "handoff",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-003-HANDOFF.md",
+      "sha256": "10b6c1327e3046fd16dc8f109be95e6d120e6268beb8b2f10aced5953182bf61",
+      "command": "Исследовать запреты и примеры автоматических проверок.",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T22:05:29Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-004-HANDOFF",
+      "stage": "007",
+      "taskId": "TASK-004",
+      "checkId": "CHECK-004",
+      "kind": "handoff",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-004-HANDOFF.md",
+      "sha256": "6fd3638e3460110fd3bb9e929fecb7e9b26ad204db2369ab572aa00ead30b154",
+      "command": "make dev-test-filter app=service filter='CarrierConnectionTest|DatabaseSeederTest'",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T22:05:29Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-005-HANDOFF",
+      "stage": "007",
+      "taskId": "TASK-005",
+      "checkId": "CHECK-005",
+      "kind": "handoff",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-005-HANDOFF.md",
+      "sha256": "0da94fe63033531967a68fe3d0e430f8e74a20e19476faa5e2f3c0968f530c05",
+      "command": "make dev-arch-check",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T22:05:29Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-006-HANDOFF",
+      "stage": "007",
+      "taskId": "TASK-006",
+      "checkId": "CHECK-006",
+      "kind": "handoff",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-006-HANDOFF.md",
+      "sha256": "ca8fb220039a029e151b4d0c309143c7cd96874953cc8eeff31f63ebc88276f5",
+      "command": "docker compose run --build --rm --no-deps docs-check pnpm docs:check",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T22:05:29Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    },
+    {
+      "id": "EVID-TASK-007-HANDOFF",
+      "stage": "007",
+      "taskId": "TASK-007",
+      "checkId": "CHECK-007",
+      "kind": "handoff",
+      "path": "plan/module-standards-fast-tdd/evidence/EVID-TASK-007-HANDOFF.md",
+      "sha256": "2c9c29dec26dc67ec1183f454fad2d8191d169bad10feb09e4e622c67902c079",
+      "command": "php scripts/check-module-layout.php",
+      "exitCode": 0,
+      "observedAt": "2026-11-30T22:05:29Z",
+      "gateId": null,
+      "verifiedManifestSha256": null
+    }
+  ],
+  "gateResults": [
+    {
+      "id": "GATE-PRECOMMIT",
+      "state": "passed",
+      "evidenceId": "EVID-GATE-PRECOMMIT-ATTEMPT-002"
+    },
+    {
+      "id": "GATE-QUALITY",
+      "state": "passed",
+      "evidenceId": "EVID-GATE-QUALITY-ATTEMPT-002"
+    }
+  ],
+  "snapshot": {
+    "state": "frozen",
+    "round": 2,
+    "manifestPath": "plan/module-standards-fast-tdd/evidence/final.sha256",
+    "manifestSha256": "86cb1ca471e0230ff89508c6947326adc4ceec9f6f921e19e428115e428544ba",
+    "bundleSha256": "c704b0956aacfe6c3149a81c144fcc30a57557756b18f385d4b02fd818030593"
+  },
+  "reviews": [
+    {
+      "axisId": "REV-SECURITY-PRIVACY-DATA",
+      "reviewerId": "standards_security",
+      "verdict": "go",
+      "round": 2,
+      "snapshotSha256": "c704b0956aacfe6c3149a81c144fcc30a57557756b18f385d4b02fd818030593",
+      "evidencePath": "plan/module-standards-fast-tdd/reviews/round-2-security-privacy-data.md",
+      "evidenceSha256": "3bf7cf556933650e04a8ce0749b473a5fec0d6bc0c17a68e18e991686a6dc8e6",
+      "usedSkills": [
+        "ponytail:ponytail",
+        "ponytail:ponytail-review"
+      ],
+      "unavailableSkills": [],
+      "skippedSkills": [],
+      "b0": 0,
+      "b1": 0,
+      "b2": 0
+    },
+    {
+      "axisId": "REV-ARCHITECTURE-API-PONYTAIL",
+      "reviewerId": "standards_arch",
+      "verdict": "go",
+      "round": 2,
+      "snapshotSha256": "c704b0956aacfe6c3149a81c144fcc30a57557756b18f385d4b02fd818030593",
+      "evidencePath": "plan/module-standards-fast-tdd/reviews/round-2-architecture-api-ponytail.md",
+      "evidenceSha256": "9b9d81e66094b04741d8ebbdd98cc3a0de096d06606addd5fb4fd82c5bcd9bd8",
+      "usedSkills": [
+        "ponytail:ponytail",
+        "ponytail:ponytail-review"
+      ],
+      "unavailableSkills": [],
+      "skippedSkills": [],
+      "b0": 0,
+      "b1": 0,
+      "b2": 0
+    },
+    {
+      "axisId": "REV-SPEC-TDD-UX-A11Y",
+      "reviewerId": "standards_spec",
+      "verdict": "go",
+      "round": 2,
+      "snapshotSha256": "c704b0956aacfe6c3149a81c144fcc30a57557756b18f385d4b02fd818030593",
+      "evidencePath": "plan/module-standards-fast-tdd/reviews/round-2-spec-tdd-ux-a11y.md",
+      "evidenceSha256": "5492cde0115728bc9350a91a38253dcf931cb61af13a0c8b58ba10dd08651c19",
+      "usedSkills": [
+        "ponytail:ponytail",
+        "ponytail:ponytail-review"
+      ],
+      "unavailableSkills": [],
+      "skippedSkills": [],
+      "b0": 0,
+      "b1": 0,
+      "b2": 0
+    }
+  ],
+  "blockers": []
+}

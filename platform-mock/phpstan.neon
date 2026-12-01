@@ -1,0 +1,19 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: max
+    paths:
+        - app
+        - routes
+        - database
+        - config
+        - bootstrap/app.php
+        - bootstrap/providers.php
+        - tests
+    excludePaths:
+        analyse:
+            # Dynamic Pest 4 DSL in pre-existing tests; executed by the full suite.
+            - tests/Feature/HealthTest.php
+            - tests/Unit/ArchitectureTest.php
+    tmpDir: storage/framework/cache/phpstan

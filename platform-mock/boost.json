@@ -1,0 +1,7 @@
+{
+    "agents": ["codex"],
+    "cloud": false,
+    "guidelines": true,
+    "mcp": true,
+    "skills": ["laravel-best-practices", "pest-testing"]
+}

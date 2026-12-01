@@ -1,0 +1,14 @@
+.git
+.DS_Store
+**/.DS_Store
+**/.env
+**/.env.*
+!**/.env.example
+**/vendor
+**/node_modules
+**/.next
+**/.source
+**/out
+**/storage/logs/*
+**/bootstrap/cache/*.php
+**/.phpunit.cache

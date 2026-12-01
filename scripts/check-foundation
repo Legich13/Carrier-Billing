@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+missing=0
+for file in compose.yaml service/artisan platform-mock/artisan frontend/content/docs/index.mdx; do
+    if [ ! -f "$file" ]; then
+        printf 'Отсутствует обязательный файл каркаса: %s\n' "$file" >&2
+        missing=1
+    fi
+done
+[ "$missing" -eq 0 ] || exit 1
+
+exec sh infra/smoke.sh

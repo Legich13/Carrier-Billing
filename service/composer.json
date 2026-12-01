@@ -1,0 +1,40 @@
+{
+    "name": "daily-pass/service",
+    "type": "project",
+    "require": {
+        "php": "^8.5",
+        "dedoc/scramble": "^0.13.41",
+        "laravel/framework": "^13.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.9",
+        "laravel/boost": "^2.5",
+        "laravel/pint": "^1.27",
+        "mockery/mockery": "^1.6",
+        "pestphp/pest": "^4.6",
+        "pestphp/pest-plugin-laravel": "^4.1",
+        "rector/rector": "^2.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {"Tests\\": "tests/"}
+    },
+    "scripts": {
+        "post-autoload-dump": ["@php artisan package:discover --ansi"],
+        "test": "pest",
+        "lint": ["pint --test", "rector process --dry-run", "phpstan analyse --memory-limit=512M --no-progress"],
+        "docs:check": "@php artisan scramble:analyze --no-interaction"
+    },
+    "config": {
+        "allow-plugins": {"pestphp/pest-plugin": true},
+        "optimize-autoloader": true,
+        "platform": {"php": "8.5.12"},
+        "sort-packages": true
+    }
+}

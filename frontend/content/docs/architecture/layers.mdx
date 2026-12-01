@@ -1,0 +1,39 @@
+---
+title: Дерево и слои Laravel
+description: От маршрута до DTO и репозитория в service и platform-mock.
+docType: engineering
+audience: [developer, reviewer]
+status: actual
+canonicalSources: [docs/backend/ARCHITECTURE.md, docs/backend/PHPDOC.md, docs/backend/repositories.md, docs/backend/model-business-evidence.md]
+---
+
+## Назначение
+
+Начните с владельца операции. Оплата требует решения сервиса и отдельного действия оператора. Чтение статуса использует только состояние сервиса. В обоих проектах тип файла и его предметный модуль определяют каталог.
+
+## Правила
+
+```text
+app/Billing/{Actions,Services,Contracts,DTO}/
+app/Billing/Infrastructure/{Persistence,Http}/
+app/Http/{Controllers/Api,Requests/Api,Resources}/Billing/
+app/Jobs/Billing/
+app/Models/
+app/Providers/
+database/{migrations,factories,seeders}/
+tests/{Architecture,Feature,Unit}/
+```
+
+Контроллер после проверки FormRequest выбирает один use case. Для записи Action принимает DTO, определяет допустимый переход и транзакцию. Запрос, блокировка и преобразование модели принадлежат Repository. Чтение проходит через Service, затем Resource перечисляет публичные поля. У диагностического `HealthController` есть прямой доступ к истории миграций и Redis для проверки готовности.
+
+В проектном F3 Job сервиса передаёт абонента и день в Action. Адаптер оператора получает одну и ту же ссылку `externalTrxId` на все попытки. В mock HTTP-контроллер вызывает свой Action, а его Repository отвечает за реальный единичный дебет в своей БД. Тест потери ответа сверяет оба журнала.
+
+В F5 маршрут сервиса принимает запрос состояния. Service получает из Repository DTO или явный результат отсутствия записи. Resource описывает публичные поля. Пути тестов, DTO, Action и адаптеров приведены в руководстве `docs/backend/ARCHITECTURE.md`.
+
+## Проверка
+
+Зарегистрируйте новую модель вместе с её миграцией, репозиторием, фабрикой и тестом. Напишите русское описание класса и собственных публичных операций. Затем запустите `make dev-arch-check`. Для нового endpoint проверьте его отдельным HTTP-тестом и свяжите с актуальной схемой OpenAPI. Разбор кодов и условий повторной доставки — в [сценарии F3](/docs/scenarios/daily-charge/).
+
+## Источники истины
+
+`docs/backend/ARCHITECTURE.md` задаёт пути, `docs/backend/repositories.md` — обязанности транзакций и запросов. Примеры PHPDoc находятся в `docs/backend/PHPDOC.md`, реестр предметных моделей — в `docs/backend/model-business-evidence.md`.
